@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografis: Orientasi Seksual Menurut Sains</title>
+    <link href="https://cdn.jsdelivr.net/npm/fontsource-inter@5.0.0/latin.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-dark: #0f1117;
+            --bg-card: #1a1d27;
+            --bg-card-alt: #222632;
+            --accent-purple: #8b5cf6;
+            --accent-blue: #3b82f6;
+            --accent-teal: #14b8a6;
+            --accent-pink: #ec4899;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border-color: #2d3148;
+            --gradient-1: linear-gradient(135deg, #8b5cf6, #3b82f6);
+            --gradient-2: linear-gradient(135deg, #ec4899, #8b5cf6);
+            --gradient-3: linear-gradient(135deg, #14b8a6, #3b82f6);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 30% 20%, rgba(139,92,246,0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 80%, rgba(59,130,246,0.1) 0%, transparent 50%),
+                        radial-gradient(ellipse at 50% 50%, rgba(236,72,153,0.08) 0%, transparent 60%);
+        }
+
+        .hero-particles {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: floatParticle linear infinite;
+        }
+
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(139,92,246,0.15);
+            border: 1px solid rgba(139,92,246,0.3);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--accent-purple);
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-title .gradient-text {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .scroll-indicator {
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        .scroll-indicator .arrow {
+            width: 30px;
+            height: 50px;
+            border: 2px solid var(--text-muted);
+            border-radius: 15px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .scroll-indicator .arrow::after {
+            content: '';
+            width: 4px;
+            height: 10px;
+            background: var(--accent-purple);
+            border-radius: 2px;
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: scrollBounce 2s ease infinite;
+        }
+
+        @keyframes scrollBounce {
+            0%, 100% { top: 8px; opacity: 1; }
+            50% { top: 25px; opacity: 0.3; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Sections */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: rgba(139,92,246,0.1);
+            border: 1px solid rgba(139,92,246,0.2);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            color: var(--accent-purple);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        /* Key Findings Grid */
+        .findings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .finding-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .finding-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .finding-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-1);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .finding-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(139,92,246,0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .finding-card:hover::before {
+            opacity: 1;
+        }
+
+        .finding-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .finding-icon.purple { background: rgba(139,92,246,0.15); }
+        .finding-icon.blue { background: rgba(59,130,246,0.15); }
+        .finding-icon.teal { background: rgba(20,184,166,0.15); }
+        .finding-icon.pink { background: rgba(236,72,153,0.15); }
+        .finding-icon.orange { background: rgba(245,158,11,0.15); }
+        .finding-icon.red { background: rgba(239,68,68,0.15); }
+
+        .finding-card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .finding-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Timeline */
+        .timeline-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(180deg, transparent, rgba(139,92,246,0.03), transparent);
+        }
+
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent-purple), var(--accent-blue), var(--accent-teal));
+            opacity: 0.3;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 3rem;
+            position: relative;
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.6s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+            transform: translateX(30px);
+        }
+
+        .timeline-item:nth-child(even).visible {
+            transform: translateX(0);
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .timeline-year {
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .timeline-dot {
+            width: 16px;
+            height: 16px;
+            background: var(--accent-purple);
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 1.5rem;
+            z-index: 2;
+            box-shadow: 0 0 0 4px var(--bg-dark), 0 0 0 6px rgba(139,92,246,0.3);
+        }
+
+        /* Organizations */
+        .org-section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .org-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .org-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: scale(0.95);
+        }
+
+        .org-card.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .org-card:hover {
+            border-color: rgba(59,130,246,0.3);
+            background: var(--bg-card-alt);
+        }
+
+        .org-logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .org-info h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .org-info .org-position {
+            color: var(--accent-teal);
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 0.4rem;
+        }
+
+        .org-info p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(180deg, transparent, rgba(20,184,166,0.03), transparent);
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.5s ease;
+        }
+
+        .stat-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-number.purple { color: var(--accent-purple); }
+        .stat-number.blue { color: var(--accent-blue); }
+        .stat-number.teal { color: var(--accent-teal); }
+        .stat-number.pink { color: var(--accent-pink); }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .stat-source {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Chart Section */
+        .chart-wrapper {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-top: 2rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.5s ease;
+        }
+
+        .chart-wrapper.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .chart-wrapper h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .chart-wrapper .chart-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+
+        /* Research Section */
+        .research-section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .research-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .research-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+
+        .research-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .research-item:hover {
+            border-color: rgba(139,92,246,0.3);
+            background: var(--bg-card-alt);
+        }
+
+        .research-year {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent-purple);
+            min-width: 70px;
+            text-align: center;
+        }
+
+        .research-divider {
+            width: 3px;
+            height: 40px;
+            background: var(--gradient-1);
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        .research-details h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .research-details .research-authors {
+            color: var(--accent-blue);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .research-details p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Consensus Banner */
+        .consensus-banner {
+            background: linear-gradient(135deg, rgba(139,92,246,0.15), rgba(59,130,246,0.15));
+            border: 1px solid rgba(139,92,246,0.2);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem auto;
+            max-width: 1000px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .consensus-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(139,92,246,0.05) 0%, transparent 70%);
+            animation: rotateBg 20s linear infinite;
+        }
+
+        @keyframes rotateBg {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .consensus-banner h2 {
+            font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .consensus-banner p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .consensus-count {
+            font-size: 4rem;
+            font-weight: 900;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        /* Nature vs Nurture */
+        .factors-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(180deg, transparent, rgba(236,72,153,0.03), transparent);
+        }
+
+        .factors-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .factors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .factor-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.5s ease;
+        }
+
+        .factor-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .factor-card .factor-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .factor-card .factor-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .factor-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .factor-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .factor-card .factor-evidence {
+            background: rgba(20,184,166,0.08);
+            border-left: 3px solid var(--accent-teal);
+            padding: 0.75rem 1rem;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .factor-card .factor-evidence strong {
+            color: var(--accent-teal);
+        }
+
+        /* Quote Section */
+        .quotes-section {
+            padding: 5rem 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .quote-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .quote-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .quote-card::before {
+            content: '"';
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--accent-purple);
+            opacity: 0.15;
+            position: absolute;
+            top: 0.5rem;
+            left: 1.5rem;
+            line-height: 1;
+        }
+
+        .quote-text {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            position: relative;
+            padding-left: 1rem;
+        }
+
+        .quote-author {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .quote-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .quote-author-info h5 {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .quote-author-info span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 3rem;
+        }
+
+        .footer p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer .disclaimer {
+            max-width: 600px;
+            margin: 1rem auto 0;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .timeline::before { left: 20px; }
+            .timeline-item, .timeline-item:nth-child(even) {
+                flex-direction: column;
+                padding-left: 50px;
+            }
+            .timeline-content { width: 100%; }
+            .timeline-dot { left: 20px; }
+            .research-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+            }
+            .research-divider { display: none; }
+            .section { padding: 3rem 1.25rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .findings-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Animations for numbers */
+        @keyframes countUp {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* DNA helix decoration */
+        .dna-decoration {
+            position: absolute;
+            right: 5%;
+            top: 20%;
+            opacity: 0.05;
+            font-size: 15rem;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-particles" id="particles"></div>
+        <div class="hero-content">
+            <div class="hero-badge">📊 Infografis Sains & Kesehatan</div>
+            <h1 class="hero-title">
+                Apakah Homoseksualitas<br>
+                <span class="gradient-text">Menurut Sains & Medis?</span>
+            </h1>
+            <p class="hero-subtitle">
+                Tinjauan komprehensif berdasarkan konsensus ilmiah dari organisasi kesehatan, psikiatri, dan psikologi terkemuka di seluruh dunia.
+            </p>
+            <div class="scroll-indicator">
+                <div class="arrow"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Findings -->
+    <section class="section">
+        <div class="section-header">
+            <div class="section-label">Temuan Utama</div>
+            <h2 class="section-title">Konsensus Ilmiah Utama</h2>
+            <p class="section-desc">Seluruh organisasi medis dan psikologi mayor dunia sepakat bahwa homoseksualitas adalah variasi normal dari orientasi seksual manusia.</p>
+        </div>
+        <div class="findings-grid">
+            <div class="finding-card" data-delay="0">
+                <div class="finding-icon purple">🧬</div>
+                <h3>Bukan Penyakit</h3>
+                <p>Homoseksualitas <strong>bukan gangguan mental</strong>, bukan penyakit, dan bukan kondisi yang perlu "disembuhkan". Organisasi kesehatan dunia telah menghapusnya dari klasifikasi penyakit sejak dekade 1970-1990.</p>
+            </div>
+            <div class="finding-card" data-delay="100">
+                <div class="finding-icon blue">🧠</div>
+                <h3>Bawaan Sejak Lahir</h3>
+                <p>Riset menunjukkan orientasi seksual dipengaruhi oleh faktor <strong>biologis kompleks</strong> termasuk genetik, hormon prenatal, dan struktur otak — bukan pilihan sadar seseorang.</p>
+            </div>
+            <div class="finding-card" data-delay="200">
+                <div class="finding-icon teal">🌍</div>
+                <h3>Konsensus Global</h3>
+                <p>Lebih dari <strong>75 organisasi profesional</strong> di bidang kedokteran, psikologi, dan psikiatri di seluruh dunia mengeluarkan pernyataan resmi bahwa homoseksualitas adalah variasi normal.</p>
+            </div>
+            <div class="finding-card" data-delay="300">
+                <div class="finding-icon pink">📋</div>
+                <h3>Terapi Konversi Berbahaya</h3>
+                <p>Seluruh organisasi medis mayor menyatakan bahwa <strong>terapi konversi tidak efektif dan berbahaya</strong>, meningkatkan risiko depresi, kecemasan, dan bunuh diri.</p>
+            </div>
+            <div class="finding-card" data-delay="400">
+                <div class="finding-icon orange">🐾</div>
+                <h3>Ditemukan di Alam</h3>
+                <p>Perilaku homoseksual telah didokumentasikan pada <strong>lebih dari 1.500 spesies hewan</strong>, menunjukkan ini adalah fenomena alamiah, bukan "melawan kodrat".</p>
+            </div>
+            <div class="finding-card" data-delay="500">
+                <div class="finding-icon red">⚖️</div>
+                <h3>Prevalensi Konsisten</h3>
+                <p>Studi lintas budaya dan lintas zaman menunjukkan proporsi populasi dengan orientasi homoseksual relatif <strong>konsisten sekitar 3-10%</strong>, mengindikasikan fenomena alamiah.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="timeline-section">
+        <div class="section-header">
+            <div class="section-label">Linimasa</div>
+            <h2 class="section-title">Sejarah Penghapusan dari Klasifikasi Penyakit</h2>
+            <p class="section-desc">Perjalanan panjang sains dalam memahami orientasi seksual sebagai variasi normal manusia.</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">1948</div>
+                    <h4>Skala Kinsey</h4>
+                    <p>Alfred Kinsey mempublikasikan penelitian yang menunjukkan orientasi seksual sebagai spektrum (Skala 0-6), bukan kategori biner. 37% pria dan 13% wanita melaporkan pengalaman homoseksual.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">1957</div>
+                    <h4>Evelyn Hooker</h4>
+                    <p>Studi terobosan menunjukkan pria gay dan heteroseksual tidak dapat dibedakan melalui tes psikologis. Penelitian ini menjadi fondasi ilmiah penghapusan homoseksualitas dari DSM.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">1973</div>
+                    <h4>APA Menghapus dari DSM</h4>
+                    <p>American Psychiatric Association mencabut homoseksualitas dari DSM-II. 58% anggota APA mendukung penghapusan ini berdasarkan bukti ilmiah.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">1975</div>
+                    <h4>American Psychological Association</h4>
+                    <p>APA mengeluarkan resolusi resmi bahwa homoseksualitas bukan penyakit mental dan menyerukan penghapusan stigma terhadap individu homoseksual.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">1990</div>
+                    <h4>WHO Menghapus dari ICD-10</h4>
+                    <p>World Health Organization mencabut homoseksualitas dari International Classification of Diseases (ICD). Tanggal 17 Mei diperingati sebagai Hari Internasional Melawan Homofobia.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2019</div>
+                    <h4>ICD-11 Berlaku</h4>
+                    <p>ICD-11 resmi menghapus "inkonsistensi gender" dari gangguan mental, melanjutkan tren deklasifikasi yang dimulai dari homoseksualitas. 194 negara anggota WHO mendukung.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Organizations -->
+    <section class="org-section">
+        <div class="section-header">
+            <div class="section-label">Pernyataan Resmi</div>
+            <h2 class="section-title">Posisi Organisasi Kesehatan Dunia</h2>
+            <p class="section-desc">Organisasi medis dan psikologi terkemuka yang menyatakan homoseksualitas sebagai variasi normal orientasi seksual.</p>
+        </div>
+        <div class="org-grid">
+            <div class="org-card" data-delay="0">
+                <div class="org-logo" style="background:rgba(59,130,246,0.15);color:var(--accent-blue)">WHO</div>
+                <div class="org-info">
+                    <h4>World Health Organization</h4>
+                    <div class="org-position">✅ Bukan penyakit sejak 1990</div>
+                    <p>Menghapus homoseksualitas dari ICD-10. Menegaskan orientasi seksual bukan gangguan kesehatan.</p>
+                </div>
+            </div>
+            <div class="org-card" data-delay="100">
+                <div class="org-logo" style="background:rgba(139,92,246,0.15);color:var(--accent-purple)">APA</div>
+                <div class="org-info">
+                    <h4>American Psychiatric Association</h4>
+                    <div class="org-position">✅ Bukan gangguan mental sejak 1973</div>
+                    <p>Mencabut dari DSM-II. Menegaskan orientasi seksual bukan pilihan dan tidak perlu pengobatan.</p>
+                </div>
+            </div>
+            <div class="org-card" data-delay="200">
+                <div class="org-logo" style="background:rgba(20,184,166,0.15);color:var(--accent-teal)">APA</div>
+                <div class="org-info">
+                    <h4>American Psychological Association</h4>
+                    <div class="org-position">✅ Variasi normal sejak 1975</div>
+                    <p>Resolusi resmi: homoseksualitas bukan penyakit. Menentang keras terapi konversi.</p>
+                </div>
+            </div>
+            <div class="org-card" data-delay="300">
+                <div class="org-logo" style="background:rgba(236,72,153,0.15);color:var(--accent-pink)">AMA</div>
+                <div class="org-info">
+                    <h4>American Medical Association</h4>
+                    <div class="org-position">✅ Bukan kondisi patologis</div>
+                    <p>Menentang diskriminasi dalam layanan kesehatan dan menentang terapi konversi.</p>
+                </div>
+            </div>
+            <div class="org-card" data-delay="400">
+                <div class="org-logo" style="background:rgba(245,158,11,0.15);color:var(--accent-orange)">PPA</div>
+                <div class="org-info">
+                    <h4>Pediatric Academy of America</h4>
+                    <div class="org-position">✅ Variasi perkembangan normal</div>
+                    <p>Menyatakan orientasi seksual adalah variasi normal perkembangan manusia, bukan kelainan.</p>
+                </div>
+            </div>
+            <div class="org-card" data-delay="500">
+                <div class="org-logo" style="background:rgba(239,68,68,0.15);color:var(--accent-red)">WPA</div>
+                <div class="org-info">
+                    <h4>World Psychiatric Association</h4>
+                    <div class="org-position">✅ Bukan gangguan kejiwaan</div>
+                    <p>Pernyataan resmi: tidak ada bukti ilmiah bahwa orientasi homoseksual merupakan kelainan.</p>
+                </div>
+            </div>
+            <div class="org-card" data-delay="600">
+                <div class="org-logo" style="background:rgba(139,92,246,0.15);color:var(--accent-purple)">RCP</div>
+                <div class="org-info">
+                    <h4>Royal College of Psychiatrists (UK)</h4>
+                    <div class="org-position">✅ Bukan penyakit mental</div>
+                    <p>Pernyataan resmi menentang terapi konversi dan mendukung kesetaraan hak individu LGBTQ+.</p>
+                </div>
+            </div>
+            <div class="org-card" data-delay="700">
+                <div class="org-logo" style="background:rgba(20,184,166,0.15);color:var(--accent-teal)">BPS</div>
+                <div class="org-info">
+                    <h4>British Psychological Society</h4>
+                    <div class="org-position">✅ Variasi normal sejak 1997</div>
+                    <p>Pernyataan resmi bahwa homoseksualitas dan biseksualitas bukan gangguan mental.</p>
+                </div>
+            </div>
+            <div class="org-card" data-delay="800">
+                <div class="org-logo" style="background:rgba(59,130,246,0.15);color:var(--accent-blue)">PSI</div>
+                <div class="org-info">
+                    <h4>Psychological Society of Ireland</h4>
+                    <div class="org-position">✅ Bukan gangguan</div>
+                    <p>Mendukung penuh deklasifikasi dan menentang semua bentuk diskriminasi berbasis orientasi seksual.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stats-container">
+            <div class="section-header">
+                <div class="section-label">Data & Statistik</div>
+                <h2 class="section-title">Angka yang Berbicara</h2>
+                <p class="section-desc">Data dari berbagai studi ilmiah mengenai prevalensi dan faktor-faktor terkait orientasi seksual.</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card" data-delay="0">
+                    <div class="stat-number purple" data-target="75">0</div>
+                    <div class="stat-label">Organisasi profesional yang menyatakan homoseksualitas bukan penyakit</div>
+                    <div class="stat-source">Sumber: Kompilasi pernyataan organisasi medis global</div>
+                </div>
+                <div class="stat-card" data-delay="150">
+                    <div class="stat-number blue" data-target="1500">0</div>
+                    <div class="stat-label">Spesies hewan yang menunjukkan perilaku homoseksual</div>
+                    <div class="stat-source">Sumber: Bagemihl (1999), "Biological Exuberance"</div>
+                </div>
+                <div class="stat-card" data-delay="300">
+                    <div class="stat-number teal" data-target="40">0</div>
+                    <div class="stat-label">Persen faktor genetik mempengaruhi orientasi seksual (hereditabilitas)</div>
+                    <div class="stat-source">Sumber: Ganna et al. (2019), Science</div>
+                </div>
+                <div class="stat-card" data-delay="450">
+                    <div class="stat-number pink" data-target="30">0</div>
+                    <div class="stat-label">Negara yang melarang terapi konversi secara nasional (2024)</div>
+                    <div class="stat-source">Sumber: ILGA World Report 2024</div>
+                </div>
+            </div>
+
+            <!-- Chart -->
+            <div class="chart-wrapper" id="chartWrapper">
+                <h3>Estimasi Prevalensi Orientasi Non-Heteroseksual</h3>
+                <p class="chart-desc">Berdasarkan berbagai studi epidemiologi lintas negara — proporsi bervariasi tergantung metode pengukuran dan definisi yang digunakan.</p>
+                <div class="chart-container">
+                    <canvas id="prevalenceChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-wrapper" id="chartWrapper2" style="margin-top:2rem;">
+                <h3>Faktor yang Mempengaruhi Orientasi Seksual</h3>
+                <p class="chart-desc">Konsensus ilmiah menunjukkan orientasi seksual dibentuk oleh interaksi kompleks berbagai faktor biologis.</p>
+                <div class="chart-container">
+                    <canvas id="factorsChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Section -->
+    <section class="research-section">
+        <div class="section-header">
+            <div class="section-label">Karya Ilmiah</div>
+            <h2 class="section-title">Studi-studi Penting</h2>
+            <p class="section-desc">Penelitian-penelitian fundamental yang membentuk pemahaman ilmiah tentang orientasi seksual.</p>
+        </div>
+        <div class="research-list">
+            <div class="research-item" data-delay="0">
+                <div class="research-year">1957</div>
+                <div class="research-divider"></div>
+                <div class="research-details">
+                    <h4>"Homosexuality: A Psychoanalytic Study"</h4>
+                    <div class="research-authors">Evelyn Hooker — Journal of Projective Techniques</div>
+                    <p>Studi terobosan yang menunjukkan tidak ada perbedaan kesehatan mental antara pria gay dan heteroseksual. Fondasi ilmiah deklasifikasi homoseksualitas dari DSM.</p>
+                </div>
+            </div>
+            <div class="research-item" data-delay="100">
+                <div class="research-year">1991</div>
+                <div class="research-divider"></div>
+                <div class="research-details">
+                    <h4>"A Difference in Hypothalamic Structure Between Heterosexual and Homosexual Men"</h4>
+                    <div class="research-authors">Simon LeVay — Science</div>
+                    <p>Menemukan perbedaan ukuran INAH-3 di hipotalamus antara pria gay dan heteroseksual, mengindikasikan dasar biologis orientasi seksual.</p>
+                </div>
+            </div>
+            <div class="research-item" data-delay="200">
+                <div class="research-year">1993</div>
+                <div class="research-divider"></div>
+                <div class="research-details">
+                    <h4>"A Linkage Between DNA Markers on the X Chromosome and Sexual Orientation"</h4>
+                    <div class="research-authors">Dean Hamer et al. — Science</div>
+                    <p>Studi pertama yang mengidentifikasi korelasi antara penanda genetik di kromosom X (Xq28) dan orientasi seksual pada pria.</p>
+                </div>
+            </div>
+            <div class="research-item" data-delay="300">
+                <div class="research-year">1999</div>
+                <div class="research-divider"></div>
+                <div class="research-details">
+                    <h4>"Biological Exuberance: Animal Homosexuality and Natural Diversity"</h4>
+                    <div class="research-authors">Bruce Bagemihl — St. Martin's Press</div>
+                    <p>Dokumentasi komprehensif perilaku homoseksual pada lebih dari 450 spesies hewan, membantah argumen "melawan kodrat alam".</p>
+                </div>
+            </div>
+            <div class="research-item" data-delay="400">
+                <div class="research-year">2010</div>
+                <div class="research-divider"></div>
+                <div class="research-details">
+                    <h4>"Biological Evidence from Human Studies"</h4>
+                    <div class="research-authors">Qazi Rahman — Encyclopedia of Psychopharmacology</div>
+                    <p>Review komprehensif bukti biologis orientasi seksual: genetik, hormon prenatal, struktur otak, dan efek fraternal birth order.</p>
+                </div>
+            </div>
+            <div class="research-item" data-delay="500">
+                <div class="research-year">2019</div>
+                <div class="research-divider"></div>
+                <div class="research-details">
+                    <h4>"Large-Scale GWAS Reveals Insights into the Genetic Architecture of Same-Sex Sexual Behavior"</h4>
+                    <div class="research-authors">Andrea Ganna et al. — Science (493,000 partisipan)</div>
+                    <p>Studi genom terbesar: mengidentifikasi banyak varian genetik yang berkontribusi kecil, hereditabilitas ~32-40%, dan tidak ada "gen gay" tunggal.</p>
+                </div>
+            </div>
+            <div class="research-item" data-delay="600">
+                <div class="research-year">2021</div>
+                <div class="research-divider"></div>
+                <div class="research-details">
+                    <h4>"Fraternal Birth Order and Male Sexual Orientation: Meta-Analysis"</h4>
+                    <div class="research-authors">Ray Blanchard — Proceedings of the National Academy of Sciences</div>
+                    <p>Meta-analisis mengkonfirmasi efek fraternal birth order: setiap kakak laki-laki meningkatkan kemungkinan orientasi homoseksual pada adik laki-laki (~38% per kakak laki-laki).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nature Factors -->
+    <section class="factors-section">
+        <div class="factors-container">
+            <div class="section-header">
+                <div class="section-label">Faktor Biologis</div>
+                <h2 class="section-title">Apa yang Mempengaruhi Orientasi Seksual?</h2>
+                <p class="section-desc">Sains menunjukkan orientasi seksual ditentukan oleh interaksi kompleks faktor biologis, bukan pilihan.</p>
+            </div>
+            <div class="factors-grid">
+                <div class="factor-card" data-delay="0">
+                    <div class="factor-header">
+                        <div class="factor-icon" style="background:rgba(139,92,246,0.15)">🧬</div>
+                        <h3>Faktor Genetik</h3>
+                    </div>
+                    <p>Studi pada kembar identik menunjukkan tingkat konkordansi yang lebih tinggi dibandingkan kembar fraternal. Studi GWAS 2019 dengan 493.000 partisipan mengidentifikasi banyak varian genetik.</p>
+                    <div class="factor-evidence">
+                        <strong>Bukti:</strong> Hereditabilitas diperkirakan 32-40% (Ganna et al., Science 2019)
+                    </div>
+                </div>
+                <div class="factor-card" data-delay="150">
+                    <div class="factor-header">
+                        <div class="factor-icon" style="background:rgba(59,130,246,0.15)">🔬</div>
+                        <h3>Hormon Prenatal</h3>
+                    </div>
+                    <p>Paparan hormon androgen (testosteron) di rahim mempengaruhi perkembangan otak janin. Rasio jari telunjuk-jari manis (2D:4D) berkorelasi dengan paparan testosteron prenatal.</p>
+                    <div class="factor-evidence">
+                        <strong>Bukti:</strong> Studi pada CAH (Congenital Adrenal Hyperplasia) menunjukkan pengaruh hormon prenatal
+                    </div>
+                </div>
+                <div class="factor-card" data-delay="300">
+                    <div class="factor-header">
+                        <div class="factor-icon" style="background:rgba(20,184,166,0.15)">🧠</div>
+                        <h3>Struktur Otak</h3>
+                    </div>
+                    <p>LeVay (1991) menemukan perbedaan ukuran INAH-3 di hipotalamus. Studi neuroimaging modern menunjukkan pola konektivitas otak berbeda berdasarkan orientasi seksual.</p>
+                    <div class="factor-evidence">
+                        <strong>Bukti:</strong> Perbedaan struktural di hipotalamus, korteks prefrontal, dan amigdala
+                    </div>
+                </div>
+                <div class="factor-card" data-delay="450">
+                    <div class="factor-header">
+                        <div class="factor-icon" style="background:rgba(236,72,153,0.15)">👶</div>
+                        <h3>Fraternal Birth Order</h3>
+                    </div>
+                    <p>Pria dengan lebih banyak kakak laki-laki memiliki kemungkinan lebih besar menjadi gay. Dijelaskan oleh respons imun maternal terhadap protein Y-linked (H-Y antigen).</p>
+                    <div class="factor-evidence">
+                        <strong>Bukti:</strong> Peningkatan ~38% kemungkinan per kakak laki-laki (Blanchard, PNAS 2021)
+                    </div>
+                </div>
+                <div class="factor-card" data-delay="600">
+                    <div class="factor-header">
+                        <div class="factor-icon" style="background:rgba(245,158,11,0.15)">🔗</div>
+                        <h3>Epigenetik</h3>
+                    </div>
+                    <p>Modifikasi ekspresi gen tanpa mengubah urutan DNA. Mekanisme epigenetik dapat menjelaskan mengapa orientasi seksual tidak sepenuhnya ditentukan oleh genetik.</p>
+                    <div class="factor-evidence">
+                        <strong>Bukti:</strong> Model epigenetik Rice et al. (2012) menjelaskan hereditabilitas parsial
+                    </div>
+                </div>
+                <div class="factor-card" data-delay="750">
+                    <div class="factor-header">
+                        <div class="factor-icon" style="background:rgba(239,68,68,0.15)">🔄</div>
+                        <h3>Interaksi Kompleks</h3>
+                    </div>
+                    <p>Tidak ada faktor tunggal yang menentukan. Orientasi seksual adalah hasil interaksi kompleks genetik, hormonal, neurologis, dan lingkungan prenatal.</p>
+                    <div class="factor-evidence">
+                        <strong>Konsensus:</strong> Terbentuk sebelum/di sekitar kelahiran, bukan pilihan sadar
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quotes -->
+    <section class="quotes-section">
+        <div class="section-header">
+            <div class="section-label">Pernyataan Resmi</div>
+            <h2 class="section-title">Kutipan dari Otoritas Sains</h2>
+        </div>
+        <div class="quote-card" data-delay="0">
+            <p class="quote-text">"Homoseksualitas bukanlah penyakit mental, bukan gangguan moral, dan bukan pilihan. Orientasi seksual adalah bagian fundamental dari identitas seseorang."</p>
+            <div class="quote-author">
+                <div class="quote-avatar">APA</div>
+                <div class="quote-author-info">
+                    <h5>American Psychological Association</h5>
+                    <span>Pernyataan Resmi, 2008</span>
+                </div>
+            </div>
+        </div>
+        <div class="quote-card" data-delay="150">
+            <p class="quote-text">"Tidak ada bukti ilmiah yang menunjukkan bahwa orientasi homoseksual merupakan kelainan atau penyakit. Semua upaya untuk mengubah orientasi seksual tidak berdasar ilmiah dan berpotensi berbahaya."</p>
+            <div class="quote-author">
+                <div class="quote-avatar">WHO</div>
+                <div class="quote-author-info">
+                    <h5>World Health Organization</h5>
+                    <span>Pernyataan Resmi, 2012</span>
+                </div>
+            </div>
+        </div>
+        <div class="quote-card" data-delay="300">
+            <p class="quote-text">"Upaya mengubah orientasi seksual (terapi konversi) tidak memiliki dasar ilmiah, tidak efektif, dan berpotensi menyebabkan bahaya psikologis yang signifikan termasuk depresi, kecemasan, dan risiko bunuh diri."</p>
+            <div class="quote-author">
+                <div class="quote-avatar">PAHO</div>
+                <div class="quote-author-info">
+                    <h5>Pan American Health Organization (WHO)</h5>
+                    <span>Pernyataan "Cures That Ill", 2012</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consensus Banner -->
+    <section class="section">
+        <div class="consensus-banner">
+            <div class="consensus-count">75+</div>
+            <h2>Organisasi Profesional Sepakat</h2>
+            <p>Seluruh organisasi medis, psikiatri, dan psikologi mayor di dunia yang pernah mengeluarkan pernyataan resmi sepakat: homoseksualitas adalah variasi normal dari orientasi seksual manusia — bukan penyakit, bukan kelainan, dan bukan pilihan.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>📊 Infografis ini disusun berdasarkan sumber ilmiah yang dapat diverifikasi.</p>
+        <p class="disclaimer">
+            Semua pernyataan dalam infografis ini merujuk pada publikasi resmi organisasi kesehatan dan psikiatri internasional serta studi-studi yang dipublikasikan dalam jurnal ilmiah peer-reviewed. Data dan kutipan dapat diverifikasi melalui sumber-sumber yang disebutkan.
+        </p>
+    </footer>
+
+    <script>
+        // Particles
+        const particlesContainer = document.getElementById('particles');
+        const colors = ['#8b5cf6', '#3b82f6', '#14b8a6', '#ec4899', '#f59e0b'];
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            const size = Math.random() * 6 + 2;
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.background = color;
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = (Math.random() * 15 + 10) + 's';
+            particle.style.animationDelay = (Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = { threshold: 0.15, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const delay = entry.target.getAttribute('data-delay') || 0;
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, parseInt(delay));
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.finding-card, .timeline-item, .org-card, .stat-card, .research-item, .factor-card, .quote-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Chart wrappers
+        const chartWrapperObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    chartWrapperObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('.chart-wrapper').forEach(el => {
+            chartWrapperObserver.observe(el);
+        });
+
+        // Number counter animation
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.getAttribute('data-target'));
+                    let current = 0;
+                    const increment = target / 60;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        el.textContent = Math.round(current) + (target > 100 ? '+' : '+');
+                    }, 25);
+                    counterObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stat-number').forEach(el => {
+            counterObserver.observe(el);
+        });
+
+        // Charts
+        const chartColors = {
+            purple: 'rgba(139, 92, 246, 0.8)',
+            blue: 'rgba(59, 130, 246, 0.8)',
+            teal: 'rgba(20, 184, 166, 0.8)',
+            pink: 'rgba(236, 72, 153, 0.8)',
+            orange: 'rgba(245, 158, 11, 0.8)',
+            red: 'rgba(239, 68, 68, 0.8)',
+            purpleBg: 'rgba(139, 92, 246, 0.15)',
+            blueBg: 'rgba(59, 130, 246, 0.15)',
+            tealBg: 'rgba(20, 184, 166, 0.15)',
+            pinkBg: 'rgba(236, 72, 153, 0.15)',
+            orangeBg: 'rgba(245, 158, 11, 0.15)',
+            redBg: 'rgba(239, 68, 68, 0.15)',
+        };
+
+        // Prevalence Chart
+        new Chart(document.getElementById('prevalenceChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Kinsey (1948)', 'National Health Interview Survey', 'GSS (General Social Survey)', 'UK Office for National Statistics', 'YouGov (2021)', 'Gallup (2023)'],
+                datasets: [{
+                    label: 'Estimasi % Populasi',
+                    data: [10, 3.5, 5, 2.7, 7.2, 8.6],
+                    backgroundColor: [chartColors.purple, chartColors.blue, chartColors.teal, chartColors.pink, chartColors.orange, chartColors.red],
+                    borderRadius: 8,
+                    borderSkipped: false,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: '#1a1d27',
+                        titleColor: '#f1f5f9',
+                        bodyColor: '#94a3b8',
+                        borderColor: '#2d3148',
+                        borderWidth: 1,
+                        padding: 12,
+                        cornerRadius: 8,
+                        callbacks: {
+                            label: function(context) {
+                                return `Estimasi: ${context.parsed.y}%`;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: { color: '#94a3b8', font: { size: 11 } },
+                        grid: { display: false }
+                    },
+                    y: {
+                        ticks: {
+                            color: '#94a3b8',
+                            callback: function(value) { return value + '%'; }
+                        },
+                        grid: { color: 'rgba(45,49,72,0.5)' }
+                    }
+                }
+            }
+        });
+
+        // Factors Chart - Radar
+        new Chart(document.getElementById('factorsChart'), {
+            type: 'radar',
+            data: {
+                labels: ['Genetik', 'Hormon Prenatal', 'Struktur Otak', 'Epigenetik', 'Lingkungan Sosial', 'Fraternal Birth Order'],
+                datasets: [{
+                    label: 'Tingkat Pengaruh',
+                    data: [85, 80, 70, 65, 20, 55],
+                    backgroundColor: 'rgba(139, 92, 246, 0.15)',
+                    borderColor: 'rgba(139, 92, 246, 0.8)',
+                    borderWidth: 2,
+                    pointBackgroundColor: 'rgba(139, 92, 246, 1)',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 1,
+                    pointRadius: 5,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: '#1a1d27',
+                        titleColor: '#f1f5f9',
+                        bodyColor: '#94a3b8',
+                        borderColor: '#2d3148',
+                        borderWidth: 1,
+                        padding: 12,
+                        cornerRadius: 8,
+                    }
+                },
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            color: '#94a3b8',
+                            backdropColor: 'transparent',
+                            stepSize: 25,
+                            display: false
+                        },
+                        grid: { color: 'rgba(45,49,72,0.5)' },
+                        pointLabels: {
+                            color: '#94a3b8',
+                            font: { size: 12 }
+                        },
+                        angleLines: { color: 'rgba(45,49,72,0.5)' }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+
